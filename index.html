@@ -1,35 +1,40 @@
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Basic Website</title>
-    <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Basic Website | JavaScript Course</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
     <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">JS Course</div>
-            <div class="menu-toggle" onclick="toggleMenu()"></div>
-            <ul class="nav-links" id="navMenu">
-                <li>
-                    <a href="#">Home</a>
-                </li>
-                <li>
-                    <a href="#">Products</a>
-                </li>
-                <li>
-                    <a href="#">about</a>
-                </li>
-            </ul>
-        </div>
+      <div class="nav-container">
+        <div class="logo">JS Course</div>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="navMenu"
+          onclick="toggleMenu()"
+        >
+          ☰
+        </button>
+
+        <ul class="nav-links" id="navMenu">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Products</a></li>
+          <li><a href="#">About</a></li>
+        </ul>
+      </div>
     </nav>
-    <!-- HERO WILL LOAD HERE -->
-     <div id="hero-section">
-    </div>
-    <!-- CTA WILL LOAD HERE -->
-     <div id="cta-section">
-    </div>
-    <script src="js/scripts.js"></script>
-</body>
+
+    <!-- Hero section loads here -->
+    <div id="hero-section"></div>
+
+    <script src="js/script.js"></script>
+  </body>
 </html>

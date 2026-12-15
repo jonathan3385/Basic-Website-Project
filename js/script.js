@@ -1,52 +1,86 @@
-//Developer: Jonathan Hernandez
-// Implementing Interactive Behaviors within the project code to make it functional and actionable
+// Developer: Jonathan Hernandez
+// Project 1 - Basic Website
+// Interactive JavaScript functionality
+
+// ==========================================
+// 1. MOBILE NAVIGATION MENU
+// ==========================================
 
 function toggleMenu() {
-    const menu = document.getElementById("navMenu");
-    const toggle = document.querySelector(".menu-toggle");
-    menu.classList.toggle("active");
-    if (menu.classList.contains("active")) {
-        toggle.textContent = "X";
-    } else {
-        toggle.textContent = "☰";
-    }
+  const menu = document.getElementById("navMenu");
+  const toggle = document.querySelector(".menu-toggle");
+
+  // Make sure both elements exist
+  if (!menu || !toggle) return;
+
+  // Open or close the navigation menu
+  menu.classList.toggle("active");
+
+  // Update button appearance and accessibility
+  const isOpen = menu.classList.contains("active");
+
+  toggle.textContent = isOpen ? "X" : "☰";
+  toggle.setAttribute("aria-expanded", isOpen);
 }
 
-//Load hero Section 1st
-fetch(".section/hero.html")
-    .then((response) => response.text())
-    .then((data) => {
-        document.getElementById("hero-section").innerHTML = data;
-    });
-// Load CTA section
-fetch(".section/cta.html")
-    .then((response) => response.text())
-    .then((data) => {
-        document.getElementById("cta-section").innerHTML = data;
-    });
-// content Load Error Handling (2nd)
+// ==========================================
+// 2. REUSABLE HTML SECTION LOADER
+// ==========================================
+
 function loadSection(elementID, filepath) {
-    fetch(filepath)
+  fetch(filepath)
     .then(function (response) {
-        return response.text ();
+      // Check whether the file loaded successfully
+      if (!response.ok) {
+        throw new Error(
+          "Could not load " + filepath + ". Status: " + response.status,
+        );
+      }
+
+      return response.text();
     })
+
     .then(function (data) {
-        document.getElementById(elementID).innerHTML = data;
+      const element = document.getElementById(elementID);
+
+      if (!element) {
+        throw new Error("HTML container not found: " + elementID);
+      }
+
+      // Insert the HTML into the page
+      element.innerHTML = data;
+
+      // Once the hero loads, load the CTA inside it
+      if (elementID === "hero-section") {
+        loadSection("cta-section", "sections/cta.html");
+      }
     })
+
     .catch(function (error) {
-        console.error("Error loading section:", error);
+      console.error("Section loading error:", error);
     });
 }
-loadSection("hero-section", ".section/hero.html");
-loadSection("cta-section", ".section/cta.html");
 
-// Sticky Navbar Scroll Effect ( We want the navbar to stay put but always scrolling to happen)
+// ==========================================
+// 3. LOAD WEBSITE SECTIONS
+// ==========================================
+
+// Load the hero first.
+// The CTA will load automatically after the hero.
+loadSection("hero-section", "sections/hero.html");
+
+// ==========================================
+// 4. FLOATING NAVBAR SCROLL EFFECT
+// ==========================================
+
 window.addEventListener("scroll", function () {
-    const navbar = document.querySelector(".navbar");
-    if (window.scrollY > 50) {
-        navbar.classList.add("navbar-floating");
-    } else {
-        navbar.classList.remove("navbar-floating");
-    }
-});
+  const navbar = document.querySelector(".navbar");
 
+  if (!navbar) return;
+
+  if (window.scrollY > 50) {
+    navbar.classList.add("navbar-floating");
+  } else {
+    navbar.classList.remove("navbar-floating");
+  }
+});

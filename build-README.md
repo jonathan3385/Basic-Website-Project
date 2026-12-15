@@ -1,4 +1,4 @@
-## BAsic Website Project (Project 1)
+## Basic Website Project (Project 1)
 
 ## Project Overview
 
